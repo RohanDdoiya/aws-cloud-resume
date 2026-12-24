@@ -1,0 +1,35 @@
+name: Deploy Cloud Resume
+
+on:
+  push:
+    branches:
+      - main
+
+permissions:
+  id-token: write   # Required for OIDC authentication with AWS
+  contents: read    # Required to checkout the repository
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Configure AWS Credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
+          aws-region: ap-south-1
+
+      - name: Deploy Frontend to S3
+        run: |
+          aws s3 sync ./Frontend s3://resumecounter --delete
+
+      - name: Package and Update Lambda Function
+        run: |
+          zip -j function.zip ./Backend/lambda_function.py
+          aws lambda update-function-code \
+            --function-name IncrementVisitorCount \
+            --zip-file fileb://function.zip
