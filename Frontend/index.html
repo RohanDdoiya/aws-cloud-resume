@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="data:," />
+  <title>Rohan Dodiya | Cloud Support & IT Operations</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-base: #070b14;
+      --bg-surface: rgba(15, 23, 42, 0.72);
+      --bg-surface-hover: rgba(30, 41, 59, 0.85);
+      --border-subtle: rgba(148, 163, 184, 0.14);
+      --border-accent: rgba(56, 189, 248, 0.45);
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --accent-cyan: #38bdf8;
+      --accent-emerald: #10b981;
+      --accent-amber: #f59e0b;
+      --accent-indigo: #818cf8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      line-height: 1.65;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.10), transparent 35%),
+        radial-gradient(circle at 85% 25%, rgba(16, 185, 129, 0.08), transparent 35%),
+        linear-gradient(rgba(148, 163, 184, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+    }
+
+    code, .mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      background: rgba(7, 11, 20, 0.85);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .nav-container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 1rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: relative;
+    }
+
+    .brand {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--text-primary);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .brand span {
+      color: var(--accent-cyan);
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.75rem;
+    }
+
+    nav a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    nav a:hover {
+      color: var(--accent-cyan);
+    }
+
+    /* Mobile Menu Button */
+    .menu-toggle {
+      display: none;
+      background: transparent;
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      border-radius: 6px;
+      padding: 0.4rem 0.65rem;
+      font-size: 1.15rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    /* Container */
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    section {
+      padding: 4.5rem 0;
+    }
+
+    /* Hero */
+    .hero {
+      padding-top: 5.5rem;
+      padding-bottom: 4rem;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      color: var(--accent-emerald);
+      font-size: 0.78rem;
+      font-family: 'JetBrains Mono', monospace;
+      margin-bottom: 1.25rem;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      flex-shrink: 0;
+      background: var(--accent-emerald);
+      border-radius: 50%;
+      box-shadow: 0 0 10px var(--accent-emerald);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 5.5vw, 3.8rem);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero .role {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: clamp(0.8rem, 2vw, 0.95rem);
+      color: var(--accent-cyan);
+      margin-bottom: 1.25rem;
+      letter-spacing: 0.04em;
+    }
+
+    .hero p {
+      color: var(--text-secondary);
+      font-size: clamp(0.95rem, 2vw, 1.05rem);
+      max-width: 600px;
+      margin-bottom: 2rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.4rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent-cyan);
+      color: #070b14;
+      box-shadow: 0 0 24px rgba(56, 189, 248, 0.25);
+    }
+
+    .btn-primary:hover {
+      background: #7dd3fc;
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--border-accent);
+      transform: translateY(-2px);
+    }
+
+    /* Terminal Card in Hero */
+    .terminal {
+      background: #0b1120;
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+      width: 100%;
+    }
+
+    .terminal-header {
+      background: #131c31;
+      padding: 0.65rem 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+    .dot.red { background: #ef4444; }
+    .dot.yellow { background: #f59e0b; }
+    .dot.green { background: #10b981; }
+
+    .terminal-title {
+      margin-left: auto;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+    }
+
+    .terminal-body {
+      padding: 1.25rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      line-height: 1.8;
+      color: #cbd5e1;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+
+    .t-prompt { color: var(--accent-emerald); }
+    .t-cmd { color: var(--accent-cyan); }
+    .t-key { color: var(--accent-amber); }
+
+    /* Section Headings */
+    .section-header {
+      margin-bottom: 2.25rem;
+    }
+
+    .section-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      color: var(--accent-cyan);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      display: block;
+      margin-bottom: 0.4rem;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.6rem, 3.5vw, 2rem);
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+
+    /* Projects Grid */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+      gap: 1.5rem;
+    }
+
+    .project-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 1.6rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .project-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent-cyan), var(--accent-emerald));
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--border-accent);
+      background: var(--bg-surface-hover);
+    }
+
+    .project-card:hover::before {
+      opacity: 1;
+    }
+
+    .project-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+      gap: 0.5rem;
+    }
+
+    .project-category {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      padding: 0.25rem 0.65rem;
+      border-radius: 6px;
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--accent-cyan);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+    }
+
+    .project-category.serverless {
+      background: rgba(245, 158, 11, 0.12);
+      color: var(--accent-amber);
+      border-color: rgba(245, 158, 11, 0.3);
+    }
+
+    .project-category.ml {
+      background: rgba(129, 140, 248, 0.12);
+      color: var(--accent-indigo);
+      border-color: rgba(129, 140, 248, 0.25);
+    }
+
+    .project-category.data {
+      background: rgba(16, 185, 129, 0.12);
+      color: var(--accent-emerald);
+      border-color: rgba(16, 185, 129, 0.25);
+    }
+
+    .project-card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.75rem;
+      color: var(--text-primary);
+    }
+
+    .project-card p {
+      font-size: 0.93rem;
+      color: var(--text-secondary);
+      margin-bottom: 1.25rem;
+    }
+
+    .project-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      color: var(--accent-cyan);
+      text-decoration: none;
+      margin-bottom: 1.1rem;
+    }
+
+    .project-link:hover {
+      text-decoration: underline;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: auto;
+    }
+
+    .tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: #cbd5e1;
+      background: rgba(148, 163, 184, 0.1);
+      padding: 0.25rem 0.6rem;
+      border-radius: 5px;
+    }
+
+    /* Skills Grid */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+      gap: 1.25rem;
+    }
+
+    .skill-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 1.4rem;
+    }
+
+    .skill-box h3 {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.9rem;
+      color: var(--accent-cyan);
+      margin-bottom: 0.85rem;
+    }
+
+    .skill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    /* Timeline (Experience & Education) */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 2.5rem;
+    }
+
+    .timeline {
+      border-left: 2px solid var(--border-subtle);
+      padding-left: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .timeline-item {
+      position: relative;
+    }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -1.92rem;
+      top: 0.35rem;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--accent-cyan);
+      box-shadow: 0 0 10px var(--accent-cyan);
+    }
+
+    .timeline-date {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--accent-emerald);
+      margin-bottom: 0.25rem;
+    }
+
+    .timeline-item h3 {
+      font-size: 1.15rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .timeline-org {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      margin-bottom: 0.75rem;
+    }
+
+    .timeline-item ul {
+      padding-left: 1.1rem;
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+    }
+
+    .timeline-item li {
+      margin-bottom: 0.35rem;
+    }
+
+    .edu-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 1.4rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .edu-card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .edu-meta {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--accent-amber);
+      margin-top: 0.5rem;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border-subtle);
+      padding: 2.75rem 1.25rem;
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      margin-top: 2rem;
+    }
+
+    footer .contact-links {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      margin-bottom: 1.25rem;
+    }
+
+    footer a {
+      color: var(--accent-cyan);
+      text-decoration: none;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      word-break: break-all;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    .visitor-badge {
+      background: rgba(56, 189, 248, 0.15);
+      color: #38bdf8;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      padding: 0.2rem 0.65rem;
+      border-radius: 6px;
+      font-weight: 700;
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.2);
+    }
+
+    /* Tablet & Smaller Laptops */
+    @media (max-width: 860px) {
+      .hero, .two-col {
+        grid-template-columns: 1fr;
+      }
+      .hero {
+        padding-top: 3.5rem;
+        padding-bottom: 2.5rem;
+      }
+      section {
+        padding: 3.25rem 0;
+      }
+    }
+
+    /* Mobile Phones */
+    @media (max-width: 640px) {
+      .menu-toggle {
+        display: block;
+      }
+
+      nav {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: rgba(7, 11, 20, 0.96);
+        backdrop-filter: blur(14px);
+        border-bottom: 1px solid var(--border-subtle);
+        display: none;
+        padding: 1rem 1.25rem;
+      }
+
+      nav.open {
+        display: block;
+      }
+
+      nav ul {
+        flex-direction: column;
+        gap: 0.9rem;
+      }
+
+      nav a {
+        display: block;
+        padding: 0.25rem 0;
+        font-size: 0.95rem;
+      }
+
+      .hero-actions {
+        flex-direction: column;
+      }
+
+      .hero-actions .btn {
+        width: 100%;
+      }
+
+      .terminal-body {
+        font-size: 0.72rem;
+        padding: 1rem;
+      }
+
+      .project-card {
+        padding: 1.35rem;
+      }
+
+      footer .contact-links {
+        flex-direction: column;
+        gap: 0.85rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <a href="#" class="brand"><span>&gt;_</span> rohan.dodiya</a>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+        &#9776;
+      </button>
+      <nav id="nav-menu">
+        <ul>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div>
+        <div class="status-pill">
+          <span class="status-dot"></span>
+          Open to Cloud Support &amp; Cloud Ops Roles
+        </div>
+        <h1>Rohan Dodiya</h1>
+        <div class="role">CLOUD SUPPORT | IT OPERATIONS | TECHNICAL SUPPORT</div>
+        <p>
+          IT Support professional experienced in supporting Windows and Linux systems, resolving software and network issues, and maintaining internal web applications. Familiar with AWS (EC2, S3, IAM, CloudWatch), AWS CLI, and core networking concepts.
+        </p>
+        <div class="hero-actions">
+          <a href="#projects" class="btn btn-primary">View Featured Projects</a>
+          <a href="mailto:rohandodiya81@gmail.com" class="btn btn-secondary">Get in Touch</a>
+        </div>
+      </div>
+
+      <div class="terminal">
+        <div class="terminal-header">
+          <span class="dot red"></span>
+          <span class="dot yellow"></span>
+          <span class="dot green"></span>
+          <span class="terminal-title">rohan@cloud-ops ~ bash</span>
+        </div>
+        <div class="terminal-body">
+          <div><span class="t-prompt">$</span> <span class="t-cmd">whoami</span></div>
+          <div>Rohan Dodiya — Ahmedabad, India</div>
+          <br />
+          <div><span class="t-prompt">$</span> <span class="t-cmd">cat profile.json</span></div>
+          <div>{</div>
+          <div>&nbsp;&nbsp;<span class="t-key">"cloud"</span>: ["EC2", "S3", "IAM", "Lambda", "DynamoDB"],</div>
+          <div>&nbsp;&nbsp;<span class="t-key">"systems"</span>: ["Linux", "Windows"],</div>
+          <div>&nbsp;&nbsp;<span class="t-key">"network"</span>: ["TCP/IP", "DNS", "SSH", "HTTP"],</div>
+          <div>&nbsp;&nbsp;<span class="t-key">"dev"</span>: ["Python", "AWS CLI", "Git", "Nginx"]</div>
+          <div>}</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects">
+      <div class="section-header">
+        <span class="section-tag">// Featured Work</span>
+        <h2>Projects</h2>
+      </div>
+      <div class="projects-grid">
+        <article class="project-card">
+          <div>
+            <div class="project-top">
+              <span class="project-category serverless">Serverless / AWS</span>
+              <span class="mono" style="color: var(--text-secondary); font-size: 0.78rem;">01</span>
+            </div>
+            <h3>Serverless Resume &amp; Real-Time Visitor Counter</h3>
+            <p>
+              Designed and deployed a fully serverless resume website on AWS using S3 static hosting, API Gateway (REST API), Lambda (Python/boto3), and DynamoDB with atomic updates, CORS, and favicon double-increment resolution.
+            </p>
+            <a href="https://resumecounter.s3.ap-south-1.amazonaws.com/index.html" target="_blank" rel="noopener noreferrer" class="project-link">
+              Live Demo &#8599;
+            </a>
+          </div>
+          <div class="tags">
+            <span class="tag">Amazon S3</span>
+            <span class="tag">API Gateway</span>
+            <span class="tag">AWS Lambda</span>
+            <span class="tag">DynamoDB</span>
+            <span class="tag">Python</span>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div>
+            <div class="project-top">
+              <span class="project-category">Cloud / AWS</span>
+              <span class="mono" style="color: var(--text-secondary); font-size: 0.78rem;">02</span>
+            </div>
+            <h3>AWS Cloud Access &amp; Storage Management</h3>
+            <p>
+              Created and configured EC2 instances and S3 buckets, managed IAM users and permissions with least-privilege access concepts, and executed S3 storage operations using the AWS CLI.
+            </p>
+          </div>
+          <div class="tags">
+            <span class="tag">AWS EC2</span>
+            <span class="tag">S3</span>
+            <span class="tag">IAM</span>
+            <span class="tag">AWS CLI</span>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div>
+            <div class="project-top">
+              <span class="project-category ml">Machine Learning / NLP</span>
+              <span class="mono" style="color: var(--text-secondary); font-size: 0.78rem;">03</span>
+            </div>
+            <h3>EmotiAnalyzer</h3>
+            <p>
+              Built an emotion and text analysis application leveraging machine learning and natural language processing, complete with data preprocessing and prediction workflows.
+            </p>
+          </div>
+          <div class="tags">
+            <span class="tag">Python</span>
+            <span class="tag">NLP</span>
+            <span class="tag">Pandas</span>
+            <span class="tag">NumPy</span>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div>
+            <div class="project-top">
+              <span class="project-category data">Data / Python</span>
+              <span class="mono" style="color: var(--text-secondary); font-size: 0.78rem;">04</span>
+            </div>
+            <h3>Movie Recommendation System</h3>
+            <p>
+              Developed a content-based recommendation engine using Python, Pandas, and NumPy to process metadata and deliver tailored movie suggestions.
+            </p>
+          </div>
+          <div class="tags">
+            <span class="tag">Python</span>
+            <span class="tag">Pandas</span>
+            <span class="tag">NumPy</span>
+            <span class="tag">Content-Based</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills">
+      <div class="section-header">
+        <span class="section-tag">// Capabilities</span>
+        <h2>Technical Skills</h2>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-box">
+          <h3>Cloud</h3>
+          <div class="skill-list">
+            <span class="tag">AWS EC2</span>
+            <span class="tag">AWS S3</span>
+            <span class="tag">IAM</span>
+            <span class="tag">CloudWatch</span>
+            <span class="tag">Lambda</span>
+            <span class="tag">API Gateway</span>
+            <span class="tag">DynamoDB</span>
+            <span class="tag">Azure Fundamentals</span>
+          </div>
+        </div>
+        <div class="skill-box">
+          <h3>Systems &amp; Networking</h3>
+          <div class="skill-list">
+            <span class="tag">Linux</span>
+            <span class="tag">Windows</span>
+            <span class="tag">TCP/IP</span>
+            <span class="tag">DNS</span>
+            <span class="tag">SSH</span>
+            <span class="tag">HTTP/HTTPS</span>
+          </div>
+        </div>
+        <div class="skill-box">
+          <h3>Tools &amp; DevOps</h3>
+          <div class="skill-list">
+            <span class="tag">AWS CLI</span>
+            <span class="tag">Git</span>
+            <span class="tag">GitHub</span>
+            <span class="tag">Nginx</span>
+            <span class="tag">CI/CD Concepts</span>
+          </div>
+        </div>
+        <div class="skill-box">
+          <h3>Code &amp; Databases</h3>
+          <div class="skill-list">
+            <span class="tag">Python</span>
+            <span class="tag">JavaScript</span>
+            <span class="tag">PHP</span>
+            <span class="tag">MongoDB</span>
+            <span class="tag">MySQL</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience & Education -->
+    <section id="experience">
+      <div class="two-col">
+        <div>
+          <div class="section-header">
+            <span class="section-tag">// Career</span>
+            <h2>Experience</h2>
+          </div>
+          <div class="timeline">
+            <div class="timeline-item">
+              <div class="timeline-date">May 2025 – Present</div>
+              <h3>IT Support Executive</h3>
+              <div class="timeline-org">APITCO Ltd., Ahmedabad</div>
+              <ul>
+                <li>Troubleshoot hardware, software, operating system, and network-related issues for users.</li>
+                <li>Support Windows and Linux systems through software installation, driver updates, and routine maintenance.</li>
+                <li>Maintain internal web applications and IT assets while clearly communicating troubleshooting steps and resolutions.</li>
+              </ul>
+            </div>
+
+            <div class="timeline-item">
+              <div class="timeline-date">January 2025 – May 2025</div>
+              <h3>Machine Learning Intern</h3>
+              <div class="timeline-org">Potenz Technology Pvt. Ltd., Ahmedabad</div>
+              <ul>
+                <li>Developed a Python web crawler and stored collected data in MongoDB.</li>
+                <li>Contributed to EmotiAnalyzer using ML and NLP; built data-preprocessing workflows with Pandas and NumPy.</li>
+                <li>Used Git to manage source code in a collaborative development environment.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="section-header">
+            <span class="section-tag">// Academics</span>
+            <h2>Education</h2>
+          </div>
+          <div class="edu-card">
+            <h3>B.E. – Information Technology</h3>
+            <p style="color: var(--text-secondary); font-size: 0.9rem;">Gandhinagar Institute of Technology</p>
+            <div class="edu-meta">2022 – 2025 &nbsp;|&nbsp; CGPA: 7.95</div>
+          </div>
+          <div class="edu-card">
+            <h3>Diploma – Information Technology</h3>
+            <p style="color: var(--text-secondary); font-size: 0.9rem;">R.C. Technical Institute, Ahmedabad</p>
+            <div class="edu-meta">2019 – 2022 &nbsp;|&nbsp; CGPA: 8.53 / 10</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <div class="contact-links">
+      <a href="mailto:rohandodiya81@gmail.com">rohandodiya81@gmail.com</a>
+      <a href="tel:+919725063503">+91 9725063503</a>
+      <p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 0.85rem;">
+        <strong>Visitors:</strong>
+        <span id="visitor-count" class="visitor-badge">Loading...</span>
+      </p>
+    </div>
+    <p>&copy; 2026 Rohan Dodiya.</p>
+  </footer>
+
+  <script>
+    // Mobile navigation toggle
+    const menuToggle = document.getElementById('menu-toggle');
+    const navMenu = document.getElementById('nav-menu');
+
+    menuToggle.addEventListener('click', () => {
+      const isOpen = navMenu.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', isOpen);
+      menuToggle.innerHTML = isOpen ? '&#10005;' : '&#9776;';
+    });
+
+    navMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navMenu.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.innerHTML = '&#9776;';
+      });
+    });
+
+    // Visitor counter API call
+    async function updateVisitorCount() {
+      try {
+        const response = await fetch('https://vmh5lw3xx5.execute-api.ap-south-1.amazonaws.com/prod/count');
+        if (!response.ok) {
+          throw new Error(`HTTP error! status: ${response.status}`);
+        }
+        const jsonResponse = await response.json();
+        const count = jsonResponse.body.count;
+        if (count !== undefined) {
+          document.getElementById('visitor-count').textContent = count;
+        } else {
+          throw new Error('Count not found in response body');
+        }
+      } catch (error) {
+        console.error('Error fetching visitor count:', error);
+        document.getElementById('visitor-count').textContent = 'Error: Invalid response.';
+      }
+    }
+
+    updateVisitorCount();
+  </script>
+
+</body>
+</html>
